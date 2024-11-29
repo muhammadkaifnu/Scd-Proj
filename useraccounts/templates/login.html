@@ -1,0 +1,60 @@
+<!-- useraccounts/templates/useraccounts/login.html -->
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center vh-100">
+    <div class="card shadow" style="width: 30rem;">
+        <div class="card-body">
+            <h3 class="card-title text-center mb-4">Welcome Back!</h3>
+            
+            <!-- Display Messages -->
+            {% for message in messages %}
+                <div class="alert alert-info" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+            
+            <!-- Login Form -->
+            <form method="post">
+                {% csrf_token %}
+                
+                <!-- Username Field -->
+                <div class="mb-3">
+                    <label for="username" class="form-label">Username</label>
+                    {{ form.username }}
+                    {% if form.username.errors %}
+                        <div class="text-danger">
+                            {% for error in form.username.errors %}
+                                <p>{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Password Field -->
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    {{ form.password }}
+                    {% if form.password.errors %}
+                        <div class="text-danger">
+                            {% for error in form.password.errors %}
+                                <p>{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <button type="submit" class="btn btn-primary w-100">Login</button>
+            </form>
+            
+            <!-- Forgot Password and Signup Links -->
+            <p class="mt-3 text-center">
+                <a href="{% url 'password_reset' %}" class="text-decoration-none">Forgot Password?</a>
+            </p>
+            <p class="mt-1 text-center">
+                Don't have an account? <a href="{% url 'signup' %}" class="text-decoration-none">Sign up here</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

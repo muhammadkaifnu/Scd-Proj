@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-center align-items-center vh-100">
+    <div class="card shadow" style="width: 30rem;">
+        <div class="card-body">
+            <h3 class="card-title text-center mb-4">Create an Account</h3>
+            
+            <!-- Display Messages -->
+            {% for message in messages %}
+                <div class="alert alert-info" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+            
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    {{ form.username }}
+                </div>
+                <div class="mb-3">
+                    {{ form.email }}
+                </div>
+                <div class="mb-3">
+                    {{ form.password1 }}
+                </div>
+                <div class="mb-3">
+                    {{ form.password2 }}
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Sign Up</button>
+            </form>
+            
+            <p class="mt-3 text-center">
+                Already have an account? <a href="{% url 'login' %}" class="text-decoration-none">Login here</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
